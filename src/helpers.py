@@ -32,4 +32,4 @@ def print_report(rows: list[tuple[str, Any]], report_slug: str):
     headers = ["student", report_slug]
     data = [[student, format_value(value)] for student, value in rows]
 
-    print(tabulate(data, headers, tablefmt="pretty"))
+    print(tabulate(data, headers, tablefmt="grid"))

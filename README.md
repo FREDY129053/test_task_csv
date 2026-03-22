@@ -1,17 +1,20 @@
 ## Добавление отчета
-1. Если нужны еще колонки, то расширить класс 'CountryData'
-2. Если расширен класс 'CountryData', то добавить добавленные поля в функцию 'process_file'
-3. Добавить новую функцию в словарь 'OPS'
+1. Создать файл с нужным отчетом в папке ```reports/``
+2. Унаследоваться от класса ```BaseReport```
+3. Указать slug и имя колонки отчета
+4. Реализовать работу с записями в функции ```calculate```
+5. Добавить отчет в словарь ```REPORTS``` в файле ```register.py```
+
+## Pytest Coverage
+![](images/coverage.png)
 
 ## Примеры запуска
-1. ```uv run python3 main.py --files test_files/economic1.csv test_files/economic2.csv --report average-gdp```
+1. ```uv run python3 main.py --files test_files/math.csv test_files/physics.csv test_files/programming.csv --report median-coffee```
 
-![alt text](images/image1.png)
+![alt text](images/median-coffee.png)
 
-2. ```uv run python3 main.py --files test_files/economic1.csv --report average-gdp```
+2. ```uv run python3 main.py --files test_files/math.csv test_files/physics.csv test_files/programming.csv --report mode-mood```
 
-![alt text](images/image2.png)
+![alt text](images/mode-mood.png)
 
-3. ```uv run python3 main.py --files test_files/economic1.csv test_files/economic2.csv --report sum-unemployment```
-
-![alt text](images/image3.png)
+P.S. Вывод на картинках 'pretty' для того, чтобы уместился в скрин, а так изменен на 'grid' как в тестовом
