@@ -6,11 +6,9 @@ from helpers import print_report
 
 def main():
     args = get_program_args()
-
+    
     report = get_report(args.report)
     data = read_csv_files(args.files)
-
-    # normalized_data = {student: values.coffee_spent for student, values in data.items()}
 
     res = report.calculate(data)
     print_report(res, report.slug)

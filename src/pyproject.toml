@@ -5,8 +5,21 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "pandas>=3.0.1",
-    "pytest>=9.0.2",
-    "pytest-cov>=7.0.0",
     "tabulate>=0.10.0",
 ]
+
+[dependency-groups]
+dev = [
+    "pandas>=3.0.1",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.1.0",
+]
+
+
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_functions = ["test_*"]
+addopts = ["-vv", "--import-mode=importlib"]
