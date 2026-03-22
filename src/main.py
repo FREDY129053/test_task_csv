@@ -10,9 +10,9 @@ def main():
     report = get_report(args.report)
     data = read_csv_files(args.files)
 
-    normalized_data = {student: values.coffee_spent for student, values in data.items()}
+    # normalized_data = {student: values.coffee_spent for student, values in data.items()}
 
-    res = report.calculate(normalized_data)
+    res = report.calculate(data)
     print_report(res, report.slug)
 
 

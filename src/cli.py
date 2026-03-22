@@ -1,7 +1,10 @@
 from argparse import ArgumentParser, Namespace
 
-from models import AllowReports
-
+ALLOW_REPORTS = [
+    "median-coffee",
+    "mode-mood",
+    "sum-sleep",
+]
 
 def get_program_args() -> Namespace:
     """Получение аргументов программы
@@ -18,7 +21,7 @@ def get_program_args() -> Namespace:
         type=str,
         help="Отчет для формирования, например: median-coffee",
         required=True,
-        choices=AllowReports,
+        choices=ALLOW_REPORTS,
     )
 
     return parser.parse_args()

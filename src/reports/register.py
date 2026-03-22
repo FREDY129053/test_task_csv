@@ -1,8 +1,10 @@
 from .base import BaseReport
 from .median_coffee import MedianCoffeeReport
+from .mode_mood import ModeMoodReport
 
 REPORTS = {
     MedianCoffeeReport.slug: MedianCoffeeReport,
+    ModeMoodReport.slug: ModeMoodReport,
 }
 
 

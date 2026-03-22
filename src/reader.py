@@ -1,14 +1,9 @@
 import csv
-from collections import defaultdict
 from pathlib import Path
 
-from models import StudentData
 
-
-def read_csv_files(
-    files: list[str], column_name: str = "coffee_spent"
-) -> dict[str, StudentData]:
-    result: dict[str, StudentData] = defaultdict(lambda: StudentData())
+def read_csv_files(files: list[str]) -> list[dict[str, str]]:
+    result: list[dict[str, str]] = []
 
     for file_path in files:
         path = Path(file_path)
@@ -24,23 +19,18 @@ def read_csv_files(
             if "student" not in reader.fieldnames:
                 raise ValueError("CSV файл должен содержать колнку 'student'")
 
-            if column_name not in reader.fieldnames:
-                raise ValueError(f"CSV файл должен содержать колонку '{column_name}'")
+            reader.fieldnames = [
+                name.strip() if name is not None else "" for name in reader.fieldnames
+            ]
 
-            for row in reader:
-                student = row["student"].strip()
-                raw_value = row[column_name].strip()
+            for raw_row in reader:
+                clean_row: dict[str, str] = {}
 
-                if not student:
-                    continue
+                for k, v in raw_row.items():
+                    key = k.strip() if k is not None else ""
+                    val = v.strip() if isinstance(v, str) else ""
+                    clean_row[key] = val
 
-                try:
-                    val = float(raw_value)
-                except ValueError as e:
-                    raise ValueError(
-                        f"Неверное числовое значение '{raw_value}' в файле '{file_path}'"
-                    ) from e
-
-                result[student].coffee_spent.append(val)
+                result.append(clean_row)
 
     return result
